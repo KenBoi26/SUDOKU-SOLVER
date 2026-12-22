@@ -53,7 +53,7 @@ def solve(grid):
                 return False
         
     print_grid(grid)
-    print("THIS IS THE FINAL SOLUTION MY CHILD!!")
+    print("SOLVED IT, MY CHILD!!")
     return True
 
 
