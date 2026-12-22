@@ -21,7 +21,17 @@ def is_valid(num, position, grid):
     return True
 
 
+def clues_fit(grid):
+    # Every number already on the board must be 1 to 9 and not clash with another one
+    return all(1 <= grid[i][j] <= 9 and is_valid(grid[i][j], (i,j), grid)
+               for i in range(9) for j in range(9) if grid[i][j] != 0)
+
+
 def solve(grid):
+    if not clues_fit(grid):
+        print("UNSOLVABLE MY CHILD!")
+        return False
+
     zero_cells = [(i,j) for i in range(9) for j in range(9) if grid[i][j] == 0]
     tracker = {}
     position = 0

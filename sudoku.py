@@ -9,7 +9,10 @@ app = ck.CTk()
 app.geometry("700x800")
 app.title("KenBoi's Sudoku")
 
-app.iconbitmap("sudoku_logo.ico")
+try:
+    app.iconbitmap("sudoku_logo.ico")
+except Exception:
+    pass  # .ico icons only work on Windows
 
 
 heading_font = ck.CTkFont(family="Helvetica", size=32, weight="bold")
@@ -98,12 +101,16 @@ def generate():
 
 
     set_grid(puzzle, locked=locked)
+    message.configure(text="")
 
 
 def solve_sudoku():
     grid = get_from_entries()
-    solve(grid)
-    set_grid(grid)
+    if solve(grid):
+        set_grid(grid)
+        message.configure(text="SOLVED IT, MY CHILD!!", text_color=("#1B7A4F", "#2FA572"))
+    else:
+        message.configure(text="UNSOLVABLE MY CHILD!", text_color=("#C62A2F", "#E5484D"))
 
 
 def clear():
@@ -111,6 +118,7 @@ def clear():
     hints_used = 0
     hint_button.configure(state="normal")
     solution_grid = None
+    message.configure(text="")
     for i in entry_grid:
         for j in i:
             j.configure(state="normal")
@@ -163,10 +171,10 @@ def give_hint():
 difficulty_controls_frame = ck.CTkFrame(app)
 difficulty_controls_frame.pack(pady=10)
 
-difficulty_frame = ck.CTkFrame(difficulty_controls_frame, fg_color="#2B2B2B")
+difficulty_frame = ck.CTkFrame(difficulty_controls_frame, fg_color=("#DBDBDB", "#2B2B2B"))
 difficulty_frame.pack(side="left", padx=10)
 
-difficulty_label = ck.CTkLabel(difficulty_frame, text="Difficulty: 35 cells to be removed", font=("Arial", 16))
+difficulty_label = ck.CTkLabel(difficulty_frame, text="", font=("Arial", 16))
 difficulty_label.pack(pady=10)
 
 def update_difficulty(val):
@@ -177,11 +185,12 @@ difficult_slider = ck.CTkSlider(
     difficulty_frame,
     from_=20,
     to=55,
-    number_of_steps=40,
+    number_of_steps=35,
     command=update_difficulty
 )
 
 difficult_slider.set(30)
+difficulty_label.configure(text=f"Difficulty: {int(difficult_slider.get())} cells to be removed")
 difficult_slider.pack(padx=20, pady=5)
 
 hint_button = ck.CTkButton(
@@ -233,5 +242,8 @@ button_4 = ck.CTkButton(frame_1,
 button_4.grid(row=0,
               column=3,
               padx=5)
+
+message = ck.CTkLabel(app, text="", font=("Arial", 24, "bold"))
+message.pack(pady=10)
 
 app.mainloop()
